@@ -54,6 +54,11 @@
   .rw{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;
     background:radial-gradient(ellipse at 50% 40%,rgba(31,58,46,.92),rgba(6,12,9,.96));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .rw.on{display:flex;animation:rwFade .35s ease}
+  .rw{touch-action:none;overscroll-behavior:contain}
+  .rw-box{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .rw-stage,.rw-stage *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .rw-stage img,.rw-stage svg{pointer-events:none;-webkit-user-drag:none}
+  .rw-hub{pointer-events:auto}
   @keyframes rwFade{from{opacity:0}}
   .rw-box{position:relative;width:min(560px,100%);max-height:100%;overflow:auto;text-align:center;color:#fff;padding:26px 18px 22px;border-radius:28px;
     background:linear-gradient(170deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,212,0,.25);
@@ -181,8 +186,9 @@
   var wheel = m.querySelector('.rw-wheel'), go = m.querySelector('.rw-go'), hub = m.querySelector('.rw-hub'), pEl = m.querySelector('.rw-ptr');
   var rot = 0, busy = false, timerInt = null;
 
-  function open() { m.classList.add('on'); document.documentElement.style.overflow = 'hidden'; var s = store.get(); if (s) showWin(s, false); }
-  function close() { m.classList.remove('on'); document.documentElement.style.overflow = ''; }
+  var lockY = 0;
+  function open() { m.classList.add('on'); lockY = window.scrollY; var b = document.body.style; b.position = 'fixed'; b.top = -lockY + 'px'; b.left = '0'; b.right = '0'; b.width = '100%'; document.documentElement.style.overflow = 'hidden'; var s = store.get(); if (s) showWin(s, false); }
+  function close() { m.classList.remove('on'); var b = document.body.style; b.position = b.top = b.left = b.right = b.width = ''; document.documentElement.style.overflow = ''; window.scrollTo({ top: lockY, behavior: 'instant' }); }
   m.querySelector('.rw-x').onclick = close;
   m.addEventListener('click', function (e) { if (e.target === m && !busy) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !busy) close(); });
