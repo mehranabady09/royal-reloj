@@ -6,6 +6,7 @@
      two = 2 unidades AAA+ · sc = Superclone
    Un modelo puede tener su propio precio: { name: '...', sc: 810 }
    photo = carpeta/nombre de sus fotos (no cambiar)
+   nuevo: true  -> etiqueta NUEVO · video: true -> etiqueta VÍDEO
    ============================================================= */
 window.WHATSAPP = '34671276483';
 window.CATALOGUE = [
@@ -35,6 +36,7 @@ window.CATALOGUE = [
      {
       "name": "Cookie Monster",
       "photo": "cookie-monster",
+      "video": true,
       "top": true
      },
      {
@@ -336,6 +338,7 @@ window.CATALOGUE = [
      {
       "name": "Aquanaut Blue",
       "photo": "aquanaut-blue",
+      "video": true,
       "top": true
      }
     ]
