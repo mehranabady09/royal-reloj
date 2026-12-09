@@ -390,9 +390,10 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
 .tick .meta b{color:var(--g8);font-family:Outfit,Inter,sans-serif;font-size:20px}
 .tick .meta a{color:var(--g7);font-weight:600}
 .tick-wrap{position:relative}
-.tick-row{display:flex;align-items:center;gap:16px;overflow-x:auto;scrollbar-width:none;padding:6px 20px 10px;cursor:grab;-webkit-overflow-scrolling:touch}
-.tick-row::-webkit-scrollbar{display:none}
-.tick-row.drag{cursor:grabbing}.tick-row.drag .tshot{pointer-events:none}
+.tick-row{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tick-track{display:flex;align-items:center;gap:16px;width:max-content;padding:6px 20px 10px;will-change:transform;transform:translate3d(0,0,0)}
+.tick-row img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.tick-row.drag{cursor:grabbing}
 .tick-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;transition:transform .2s,background .2s}
 .tick-nav:hover{background:var(--y);transform:translateY(-50%) scale(1.06)}
 .tick-nav.p{left:14px}.tick-nav.n{right:14px}
@@ -1132,30 +1133,39 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
   if (tr) {
     var SH = ['wa6', 'wa10', 'wa9', 'wa5', 'wa1', 'wa8', 'wa4', 'wa2', 'wa7', 'wa3'];
     var b = SH.map(function(w){ return '<button type="button" class="tshot" data-src="media/wa/' + w + '.jpg"><div class="bar"><i></i><div><b>Cliente</b><small>Nombre oculto por privacidad</small></div></div><div class="im"><img src="media/wa/' + w + '.jpg" alt="Mensaje de WhatsApp de un cliente" loading="lazy"></div></button>'; }).join('');
-    tr.innerHTML = b + b.replace(/class="tshot"/g, 'class="tshot" aria-hidden="true" tabindex="-1"');
-    tr.querySelectorAll('.tshot img').forEach(function(im){ var f = function(){ if (im.offsetHeight > im.parentNode.offsetHeight + 2) im.parentNode.classList.add('cut'); }; if (im.complete) f(); else im.addEventListener('load', f); });
-    // always-moving ticker that the visitor can also scroll (drag, swipe, wheel, arrows)
-    var half = 0, pos = 0, last = 0, dragX = null, dragStart = 0, moved = false, touching = false, extra = 0;
-    var measure = function(){ half = tr.scrollWidth / 2; };
-    var wrapPos = function(){ if (!half) return; if (pos >= half) pos -= half; else if (pos < 1) pos += half; };
-    addEventListener('resize', measure); addEventListener('load', measure); setTimeout(measure, 800);
+    tr.innerHTML = '<div class="tick-track">' + b + b.replace(/class="tshot"/g, 'class="tshot" aria-hidden="true" tabindex="-1"') + '</div>';
+    var track = tr.firstChild;
+    tr.querySelectorAll('.tshot img').forEach(function(im){ var f = function(){ if (im.offsetHeight > im.parentNode.offsetHeight + 2) im.parentNode.classList.add('cut'); measure(); }; if (im.complete) f(); else im.addEventListener('load', f); });
+    // smooth GPU marquee that never stops; drag, swipe, trackpad and arrows move it too
+    var half = 0, x = 0, last = 0, extra = 0, dragX = null, dragStartX = 0, moved = false, vel = 0, lastMoveX = 0, lastMoveT = 0;
+    var SPEED = 0.045; // px per ms
+    function measure(){ half = track.scrollWidth / 2; }
+    function norm(){ if (!half) return; x = ((x % half) + half) % half; }
+    addEventListener('resize', measure); addEventListener('load', measure);
     function frame(t){
       var dt = last ? Math.min(t - last, 50) : 16; last = t;
-      if (Math.abs(tr.scrollLeft - Math.round(pos)) > 2) pos = tr.scrollLeft;
-      if (!touching && dragX === null) {
-        var e = extra * 0.12; extra -= e;
-        pos += (reduce ? 0 : dt * 0.045) + e; wrapPos(); tr.scrollLeft = pos;
-      } else { pos = tr.scrollLeft; wrapPos(); if (Math.abs(tr.scrollLeft - pos) > 2) tr.scrollLeft = pos; }
+      if (dragX === null) {
+        var e = extra * 0.1; extra -= e; x += e;
+        if (Math.abs(vel) > 0.01) { x += vel * dt; vel *= 0.94; }
+        if (!reduce) x += SPEED * dt;
+      }
+      norm();
+      track.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
       requestAnimationFrame(frame);
     }
-    setTimeout(function(){ measure(); tr.scrollLeft = pos = 1; requestAnimationFrame(frame); }, 300);
-    tr.addEventListener('touchstart', function(){ touching = true; }, { passive: true });
-    tr.addEventListener('touchend', function(){ setTimeout(function(){ touching = false; }, 350); }, { passive: true });
-    tr.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse') return; dragX = e.clientX; dragStart = tr.scrollLeft; moved = false; });
-    addEventListener('pointermove', function(e){ if (dragX === null) return; var dx = e.clientX - dragX; if (Math.abs(dx) > 5) { moved = true; tr.classList.add('drag'); } tr.scrollLeft = dragStart - dx; });
-    addEventListener('pointerup', function(){ if (dragX === null) return; dragX = null; pos = tr.scrollLeft; setTimeout(function(){ tr.classList.remove('drag'); }, 0); });
+    measure(); requestAnimationFrame(frame);
+    tr.addEventListener('pointerdown', function(e){ dragX = e.clientX; dragStartX = x; moved = false; vel = 0; lastMoveX = e.clientX; lastMoveT = performance.now(); });
+    addEventListener('pointermove', function(e){
+      if (dragX === null) return;
+      var dx = e.clientX - dragX;
+      if (!moved && Math.abs(dx) > 6) { moved = true; tr.classList.add('drag'); try { tr.setPointerCapture(e.pointerId); } catch (er) {} }
+      if (moved) { x = dragStartX - dx; var now = performance.now(), dt = now - lastMoveT; if (dt > 0) vel = -(e.clientX - lastMoveX) / dt * 0.6; lastMoveX = e.clientX; lastMoveT = now; }
+    });
+    var end = function(){ if (dragX === null) return; dragX = null; tr.classList.remove('drag'); setTimeout(function(){ moved = false; }, 0); };
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+    tr.addEventListener('wheel', function(e){ var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0); if (d) { e.preventDefault(); x += d; } }, { passive: false });
     document.querySelectorAll('.tick-nav').forEach(function(b){ b.addEventListener('click', function(){ extra += Math.min(tr.clientWidth * .8, 560) * (b.classList.contains('n') ? 1 : -1); }); });
-    tr.addEventListener('click', function(e){ if (moved) { moved = false; return; } var c = e.target.closest('.tshot'); var L = document.getElementById('lb'); if (!c || !L) return; L.querySelector('img').src = c.dataset.src; L.hidden = false; });
+    tr.addEventListener('click', function(e){ if (moved) return; var c = e.target.closest('.tshot'); var L = document.getElementById('lb'); if (!c || !L) return; L.querySelector('img').src = c.dataset.src; L.hidden = false; });
   }
 
   // tiktok-style videos
