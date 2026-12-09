@@ -1130,7 +1130,7 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
   ];
   var tr = document.getElementById('tickRow');
   if (tr) {
-    var SH = ['wa6', 'wa9', 'wa5', 'wa1', 'wa8', 'wa4', 'wa2', 'wa7', 'wa3'];
+    var SH = ['wa6', 'wa10', 'wa9', 'wa5', 'wa1', 'wa8', 'wa4', 'wa2', 'wa7', 'wa3'];
     var b = SH.map(function(w){ return '<button type="button" class="tshot" data-src="media/wa/' + w + '.jpg"><div class="bar"><i></i><div><b>Cliente</b><small>Nombre oculto por privacidad</small></div></div><div class="im"><img src="media/wa/' + w + '.jpg" alt="Mensaje de WhatsApp de un cliente" loading="lazy"></div></button>'; }).join('');
     tr.innerHTML = b + b.replace(/class="tshot"/g, 'class="tshot" aria-hidden="true" tabindex="-1"');
     tr.querySelectorAll('.tshot img').forEach(function(im){ var f = function(){ if (im.offsetHeight > im.parentNode.offsetHeight + 2) im.parentNode.classList.add('cut'); }; if (im.complete) f(); else im.addEventListener('load', f); });
@@ -1259,7 +1259,7 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
   }
 
   // whatsapp wall
-  var WALL = ['wa6', 'wa5', 'wa1', 'wa8', 'wa2', 'wa4', 'wa3', 'wa9', 'wa7'];
+  var WALL = ['wa6', 'wa5', 'wa10', 'wa1', 'wa8', 'wa2', 'wa4', 'wa3', 'wa9', 'wa7'];
   var wall = document.getElementById('wall'), lb = document.getElementById('lb');
   if (wall) {
     wall.innerHTML = WALL.map(function(w, k){ return '<button type="button" class="wa-card' + (k >= 6 ? ' more-hide' : '') + '" data-src="media/wa/' + w + '.jpg"><div class="bar"><i></i><div><b>Cliente</b><small>Nombre oculto por privacidad</small></div></div><img src="media/wa/' + w + '.jpg" alt="Mensaje de WhatsApp de un cliente" loading="lazy"></button>'; }).join('');
