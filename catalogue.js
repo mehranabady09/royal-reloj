@@ -117,11 +117,15 @@ window.CATALOGUE = [
       "photo": "daytona-two-tone"
      },
      {
-      "name": "Daytona Negro (correa)",
+      "name": "Daytona Tiffany",
       "photo": "daytona-negro--correa-"
      },
      {
-      "name": "Daytona Everose",
+      "name": "Daytona Negro (correa)",
+      "photo": "daytona-negro-correa"
+     },
+     {
+      "name": "Daytona Chocolate",
       "photo": "daytona-everose"
      },
      {
@@ -191,6 +195,11 @@ window.CATALOGUE = [
      {
       "name": "Day Date Ombré",
       "photo": "day-date-ombr-"
+     },
+     {
+      "name": "Day Date Chocolate",
+      "photo": "day-date-chocolate",
+      "nuevo": true
      },
      {
       "name": "Day Date Verde President",
@@ -432,6 +441,11 @@ window.CATALOGUE = [
       "name": "Panthere Dos Tonos",
       "photo": "panthere-dos-tonos",
       "top": true
+     },
+     {
+      "name": "Panthere Acero",
+      "photo": "panthere-acero",
+      "nuevo": true
      }
     ]
    }
