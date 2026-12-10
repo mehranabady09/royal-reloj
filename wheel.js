@@ -171,7 +171,7 @@
     '<div class="rw-form"><label for="rwPhone">Tu WhatsApp, para enviarte el código</label>' +
     '<input id="rwPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+34 612 345 678" maxlength="22">' +
     '<label class="rw-ok"><input id="rwConsent" type="checkbox"><span>Acepto que Royal Reloj me escriba por WhatsApp con mi código y ofertas. Puedo darme de baja cuando quiera.</span></label>' +
-    '<details class="rw-priv"><summary>Información sobre privacidad</summary><p><b>Responsable:</b> Royal Reloj (Madrid). <b>Finalidad:</b> enviarte tu código de descuento y ofertas por WhatsApp. <b>Legitimación:</b> tu consentimiento. <b>Derechos:</b> acceso, rectificación, supresión y baja escribiéndonos por WhatsApp.</p></details>' +
+    '<details class="rw-priv"><summary>Información sobre privacidad</summary><p><b>Responsable:</b> Royal Reloj (Madrid). <b>Finalidad:</b> enviarte tu código de descuento y ofertas por WhatsApp. <b>Legitimación:</b> tu consentimiento. <b>Derechos:</b> acceso, rectificación, supresión y baja escribiéndonos por WhatsApp o a royalreloj.official@gmail.com. <a href="legal.html#privacidad" target="_blank" rel="noopener" style="color:inherit">Política de privacidad completa</a>.</p></details>' +
     '<div class="rw-err" role="alert"></div></div>' +
     '<button class="rw-go" type="button">GIRAR LA RULETA</button>' +
     '<div class="rw-fine">1 tirada por persona · No acumulable con otras ofertas</div></div>' +
