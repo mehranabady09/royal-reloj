@@ -653,23 +653,13 @@ header .wrap > .btn{margin-left:8px}
   .xc .bow{width:34px;top:-13px}
 }
 
-/* mobile: less dead space before the watches */
-@media (max-width:760px){
-  section{padding:40px 0}
-  .hero{padding:26px 0 30px}
-  .hero .wrap{gap:22px}
-  .hero h1{margin:8px 0 12px}
-  .hero p{font-size:16px;margin:0 0 18px}
-  .hero-img{aspect-ratio:4/3}
-  #resenas{padding:26px 0 22px}
-  #videos{padding:32px 0 28px}
-  #videos .head{margin-bottom:14px}
-  .tcard{width:min(220px,58vw)}
-  #catalogue{padding-top:30px}
-  .pick h2{font-size:26px;margin:0 0 14px}
-  .pick .diff{font-size:14px}
-  .pick .hint{display:none}
-  .row-head{margin-bottom:14px}
+
+/* product sheet: also paint behind Safari's floating toolbar */
+.pd{bottom:auto;height:100vh;height:100lvh}
+.pd .bg{box-shadow:0 0 0 100vmax rgba(8,14,11,.72)}
+@media (max-width:820px){
+  .pd .sheet{box-shadow:0 400px 0 400px var(--cream);padding-bottom:env(safe-area-inset-bottom)}
+  @supports (height:100lvh){.pd .sheet{bottom:calc(100lvh - 100dvh)}}
 }
 </style>
 </head>
@@ -1243,7 +1233,7 @@ header .wrap > .btn{margin-left:8px}
     C.add(C.line(item, pgrade, popt)); drawBadge();
     if (buy) { goCheckout(); return; }
     a.classList.add('added'); a.innerHTML = '✓ Añadido a la cesta';
-    setTimeout(function(){ closeItem(); setTimeout(openCart, 380); }, 450);
+    setTimeout(function(){ closeItem(true); pushed = false; try { history.replaceState(null, '', location.pathname + location.search); } catch (er) {} setTimeout(openCart, 380); }, 450);
   });
   // catalogue cards: comprar / añadir
   out.addEventListener('click', function(e){
