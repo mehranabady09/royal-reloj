@@ -315,7 +315,7 @@ body.sc .diff .d-sc{opacity:1;transform:none;pointer-events:auto}
 .card .btn::after{background:linear-gradient(100deg,transparent,rgba(255,212,0,.35),transparent)}
 @media (hover:hover){.btn-y:hover::after,.card .btn:hover::after{left:120%}.btn-y:hover{transform:translateY(-2px)}}
 /* whatsapp fab pulse */
-.fab::before,.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:pulse 2.4s ease-out infinite;pointer-events:none}
+.fab::before,.fab::after{display:none}
 .fab::after{animation-delay:1.2s}
 @keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
 .fab{transition:transform .3s ease}.fab:hover{transform:scale(1.08) rotate(-6deg)}
@@ -922,12 +922,14 @@ header .wrap > .btn{margin-left:8px}
       html += '<div class="brand" id="' + br.id + '"><h3>' + esc(br.brand) + '</h3>' + (br.note ? '<p class="note">' + esc(br.note) + '</p>' : '');
       br.groups.forEach(function(g){
         html += '<div class="group" id="grp-' + slug(g.title) + '"><h4>' + esc(g.title) + '</h4><div class="grid">';
+        var topDone = false;
         g.models.forEach(function(m){
           var p = Object.assign({}, g.prices, m), brand = m.brand || br.brand, full = brand + ' ' + m.name;
           var pics = (m.photo && PH[m.photo]) ? PH[m.photo] : [];
           var aaaPics = (pics.length && brand === 'Rolex' && !g.moissanite) ? pics.concat(['rolex-caja']) : pics, scPics = (!g.moissanite && SCP[m.photo]) || null;
           galleries.push({ name: full, model: m.name, brand: brand, group: g.title, pics: aaaPics, aaaPics: aaaPics, scPics: scPics, photo: m.photo, top: m.top, moissanite: !!g.moissanite, p: p });
-          var badge = sc ? '' : (m.nuevo ? '<span class="badge new">NUEVO</span>' : m.video ? '<span class="badge vid">▶ VÍDEO</span>' : (m.top ? '<span class="badge">MÁS VENDIDO</span>' : ''));
+          var badge = sc ? '' : (m.nuevo ? '<span class="badge new">NUEVO</span>' : m.video ? '<span class="badge vid">▶ VÍDEO</span>' : (m.top && !topDone ? '<span class="badge">MÁS VENDIDO</span>' : ''));
+          if (!sc && m.top && !m.nuevo && !m.video) topDone = true;
           var pic = pics.length
             ? '<img src="img/thumb/' + (sc && scPics ? 'sc-' : '') + m.photo + '.webp?v=20261211cv" alt="' + esc(full) + '" loading="lazy" width="560" height="560">' + ((sc && scPics ? scPics : pics).length > 1 ? '<span class="count">' + (sc && scPics ? scPics : pics).length + ' fotos</span>' : '')
             : '<span class="ph">Foto próximamente</span>';
@@ -1203,7 +1205,7 @@ header .wrap > .btn{margin-left:8px}
   drawBadge();
 })();
 </script>
-<script src="wheel.js"></script>
+<script src="wheel.js?v=20261211np"></script>
 
 <script>
 (function(){

@@ -43,10 +43,10 @@
     background:linear-gradient(135deg,#13241C,#1F3A2E);color:#fff;font:700 14px Outfit,Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,212,0,.35);
     transform:translateY(120px);transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
   .rw-fab.in{transform:none}
-  .rw-fab .ic{position:relative;width:38px;height:38px;display:block;animation:rwSpinIc 8s linear infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+  .rw-fab .ic{position:relative;width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
   .rw-fab .ic svg{width:100%;height:100%;display:block}
   .rw-fab b{color:#FFD400}
-  .rw-fab::before{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(255,212,0,.6);animation:rwPulse 2.2s ease-out infinite}
+  .rw-fab::before{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(255,212,0,.6)}
   .rw-fab.done .ic{animation:none}
   @keyframes rwSpinIc{to{transform:rotate(360deg)}}
   @keyframes rwPulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.25)}}
