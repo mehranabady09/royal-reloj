@@ -55,7 +55,8 @@
     background:radial-gradient(ellipse at 50% 40%,rgba(31,58,46,.92),rgba(6,12,9,.96));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .rw.on{display:flex;animation:rwFade .35s ease}
   .rw{touch-action:pan-y;overscroll-behavior:contain}
-  .rw-box{max-height:calc(100dvh - 32px)}
+  .rw-box{max-height:calc(100dvh - 32px);overflow-x:hidden!important}
+  .rw-box>*{max-width:100%}
   .rw-box{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .rw-stage,.rw-stage *{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .rw-stage img,.rw-stage svg{pointer-events:none;-webkit-user-drag:none}
