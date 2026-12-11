@@ -1,7 +1,7 @@
 /* Royal Reloj basket: shared by index.html and checkout.html */
 (function(){
   var C = {
-    COD_FEE: 10,            // contrareembolso supplement (€)
+    SHIP_FEE: 10,           // home delivery (€); showroom pickup is free
     PAY_DISCOUNT: 0,        // e.g. 0.05 = 5% off for Bizum / transferencia; 0 = off
     OFFER_END: new Date('2026-12-14T23:59:59+01:00').getTime(),
     OFFER_N: 5              // compra 4, el 5º AAA+ gratis
@@ -11,7 +11,7 @@
   C.add = function(l){ var c = C.load(), ex = c.filter(function(x){ return x.id === l.id; })[0]; if (ex) ex.q++; else c.push(l); C.save(c); return c; };
   C.count = function(c){ return (c || C.load()).reduce(function(a, l){ return a + l.q; }, 0); };
   C.eur = function(v){ return Number(v).toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' €'; };
-  C.totals = function(cart, method){
+  C.totals = function(cart, method, mode){
     var sub = 0, ask = false, units = [];
     cart.forEach(function(l){
       if (l.price == null) ask = true; else sub += l.price * l.q;
@@ -21,8 +21,8 @@
     if (on) { if (units.length >= C.OFFER_N) gift = Math.min.apply(null, units); else need = C.OFFER_N - units.length; }
     var after = sub - gift;
     var disc = (C.PAY_DISCOUNT && (method === 'bizum' || method === 'transfer')) ? Math.round(after * C.PAY_DISCOUNT) : 0;
-    var fee = method === 'cod' ? C.COD_FEE : 0;
-    return { sub: sub, gift: gift, need: need, offerOn: on, disc: disc, fee: fee, total: after - disc + fee, ask: ask, count: C.count(cart) };
+    var ship = mode === 'pickup' || !cart.length ? 0 : C.SHIP_FEE;
+    return { sub: sub, gift: gift, need: need, offerOn: on, disc: disc, ship: ship, total: after - disc + ship, ask: ask, count: C.count(cart) };
   };
   // build a basket line from a catalogue item (grade 'aaa'|'sc', opt 'aaa'|'box'|'two'|'sc')
   C.line = function(item, grade, opt){

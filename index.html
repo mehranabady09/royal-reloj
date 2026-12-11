@@ -606,11 +606,20 @@ header .wrap > .btn{margin-left:8px}
 .pd .acts .addc{background:#fff;color:var(--g8);border:1.5px solid var(--g8)}
 .ctoast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:320;background:var(--g9);color:var(--cream);border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;font-size:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 24px)}
 .ctoast.show{transform:translate(-50%,0)}.ctoast button{border:0;background:var(--y);color:var(--g9);font:700 13px Inter,sans-serif;border-radius:99px;padding:8px 14px;cursor:pointer;white-space:nowrap}
-.bcard .im .n{background:var(--cream)}
-.bcard .im{background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.bcard .im .logo{width:80%;aspect-ratio:2/1;background:url(img/brands.webp?v=20261211co) no-repeat;background-size:100% 600%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.bcard:hover .im .logo{transform:scale(1.06)}
-.bcard .wm{font:800 30px/1 Outfit,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+#modelos{padding:22px 0 18px}
+#modelos .bh{font:700 15px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+#modelos .hscroll{gap:10px;padding:2px 2px 4px}
+.bcard{flex:0 0 150px;height:84px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;font:inherit;color:var(--ink);transition:border-color .2s,transform .2s,box-shadow .2s}
+.bcard:hover{border-color:var(--g7);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.bcard .logo{width:96px;aspect-ratio:2/1;background:url(img/brands.webp?v=20261211co) no-repeat;background-size:100% 600%}
+.bcard small{font-size:11.5px;color:var(--mute);line-height:1}.bcard small b{color:var(--g7)}
+@media (max-width:760px){#modelos{padding:16px 0 12px}#modelos .hscroll{padding-left:20px;padding-right:20px}.bcard{flex-basis:118px;height:72px}.bcard .logo{width:78px}}
+.bcard .wm{font:800 17px/1 Outfit,Inter,sans-serif;letter-spacing:.14em;padding:8px 0 3px;text-transform:uppercase;color:var(--ink)}
+/* cover the whole screen behind iOS Safari's floating toolbar */
+.cartw{bottom:auto;height:100vh;height:100lvh}
+.cartw .cpanel{bottom:auto;height:100vh;height:100lvh}
+.cartw .cfoot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+@supports (height:100lvh){.cartw .cfoot{padding-bottom:calc(18px + env(safe-area-inset-bottom) + (100lvh - 100dvh))}}
 </style>
 </head>
 <body>
@@ -731,10 +740,7 @@ header .wrap > .btn{margin-left:8px}
 
 <section class="models" id="modelos">
   <div class="wrap">
-    <div class="row-head">
-      <div class="head"><span class="eyebrow">Atajo</span><h2>Busca por marca</h2><p>Elige una marca y te llevamos directo a todos sus relojes.</p></div>
-      <div class="arrows"><button type="button" data-scroll="#mRow" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-scroll="#mRow" data-dir="1" aria-label="Siguiente">→</button></div>
-    </div>
+    <h2 class="bh">Busca por marca</h2>
     <div class="hscroll" id="mRow"></div>
   </div>
 </section>
@@ -893,7 +899,7 @@ header .wrap > .btn{margin-left:8px}
 
 <script src="photos.js?v=20261211cv"></script>
 <script src="catalogue.js?v=20261211cv"></script>
-<script src="cart-core.js?v=20261211co"></script>
+<script src="cart-core.js?v=20261211sh"></script>
 <script>
 (function(){
   var WA = window.WHATSAPP, PH = window.PHOTOS || {}, SCP = window.SC_PHOTOS || {};
@@ -1151,11 +1157,11 @@ header .wrap > .btn{margin-left:8px}
   function showToast(name){ toast.innerHTML = '<span>✓ <b>' + esc(name) + '</b> añadido a la cesta</span><button type="button">Ver cesta</button>'; toast.classList.add('show'); clearTimeout(tmo); tmo = setTimeout(function(){ toast.classList.remove('show'); }, 3200); }
   toast.addEventListener('click', function(e){ if (e.target.closest('button')) { toast.classList.remove('show'); openCart(); } });
   function drawBadge(){ var n = C.count(); document.getElementById('cartN').textContent = n; hdrBtn.classList.toggle('has', n > 0); }
-  function openCart(){ drawCart(); cw.hidden = false; requestAnimationFrame(function(){ cw.classList.add('show'); }); document.body.classList.add('lock'); }
+  function openCart(){ toast.classList.remove('show'); drawCart(); cw.hidden = false; requestAnimationFrame(function(){ cw.classList.add('show'); }); document.body.classList.add('lock'); }
   function closeCart(){ cw.classList.remove('show'); setTimeout(function(){ cw.hidden = true; }, 350); if (!pd.classList.contains('open')) document.body.classList.remove('lock'); }
   function goCheckout(){ location.href = 'checkout.html'; }
   function drawCart(){
-    var cart = C.load(), body = document.getElementById('cBody'), foot = document.getElementById('cFoot'), t = C.totals(cart, 'none');
+    var cart = C.load(), body = document.getElementById('cBody'), foot = document.getElementById('cFoot'), t = C.totals(cart, 'none', 'ship');
     if (!cart.length) { body.innerHTML = '<div class="cempty">' + bag + '<p>Tu cesta está vacía.</p><a class="btn btn-y" href="#catalogue" data-cclose>Ver relojes</a></div>'; foot.innerHTML = ''; return; }
     var h = '';
     if (t.offerOn) h += '<div class="coffer' + (t.gift ? ' ok' : '') + '">' + (t.gift ? '🎁 ¡Tienes un reloj AAA+ gratis! Ya está descontado.' : '🎄 Navidad: añade ' + t.need + ' reloj' + (t.need > 1 ? 'es' : '') + ' AAA+ más y el 5º es gratis.') + '</div>';
@@ -1163,7 +1169,8 @@ header .wrap > .btn{margin-left:8px}
     body.innerHTML = h;
     foot.innerHTML = '<div class="srow"><span>Subtotal</span><b>' + eur(t.sub) + (t.ask ? ' + a consultar' : '') + '</b></div>' +
       (t.gift ? '<div class="srow gift"><span>🎁 Regalo de Navidad (5º reloj)</span><b>−' + eur(t.gift) + '</b></div>' : '') +
-      '<div class="srow tot"><span>Total</span><b>' + eur(t.sub - t.gift) + (t.ask ? ' + a consultar' : '') + '</b></div>' +
+      '<div class="srow"><span>Envío a domicilio</span><b>' + eur(t.ship) + '</b></div>' +
+      '<div class="srow tot"><span>Total</span><b>' + eur(t.total) + (t.ask ? ' + a consultar' : '') + '</b></div><p class="cfine">Recogida en el showroom gratis: elígela al finalizar.</p>' +
       '<button type="button" class="btn btn-y cgo" data-checkout>Finalizar pedido</button><button type="button" class="clink" data-cclose>Seguir comprando</button>';
   }
   cw.addEventListener('click', function(e){
@@ -1382,9 +1389,9 @@ header .wrap > .btn{margin-left:8px}
       var LOGO = { 'Rolex': 'rolex', 'Patek Philippe': 'patek-philippe', 'Audemars Piguet': 'audemars-piguet', 'Cartier': 'cartier', 'Omega': 'omega', 'TAG Heuer': 'tag-heuer' }[br.brand];
       var LI = ['rolex', 'patek-philippe', 'audemars-piguet', 'cartier', 'omega', 'tag-heuer'].indexOf(LOGO);
       var mark = LI >= 0 ? '<span class="logo" role="img" aria-label="' + esc(br.brand) + '" style="background-position:0 ' + (LI * 20) + '%"></span>' : '<span class="wm">' + esc(br.brand) + '</span>';
-      return '<button class="mcard bcard" type="button" data-b="' + esc(br.id) + '"><div class="im">' + mark + '<span class="n">' + all.length + (all.length === 1 ? ' modelo' : ' modelos') + '</span><span class="go" aria-hidden="true">→</span></div><h3>' + esc(br.brand) + '</h3><small>' + (prices.length ? 'desde <b>' + Math.min.apply(null, prices) + ' €</b>' : 'Ver relojes') + '</small></button>';
+      return '<button class="bcard" type="button" data-b="' + esc(br.id) + '" aria-label="Ver relojes ' + esc(br.brand) + '">' + mark + '<small>' + (prices.length ? 'desde <b>' + Math.min.apply(null, prices) + ' €</b>' : all.length + ' modelos') + '</small></button>';
     }).join('');
-    mRow.addEventListener('click', function(e){ var b = e.target.closest('.mcard'); if (!b) return; var el = document.getElementById(b.dataset.b); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    mRow.addEventListener('click', function(e){ var b = e.target.closest('.bcard'); if (!b) return; var el = document.getElementById(b.dataset.b); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
 
   // whatsapp wall
