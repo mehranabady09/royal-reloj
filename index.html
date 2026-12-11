@@ -620,6 +620,13 @@ header .wrap > .btn{margin-left:8px}
 .cartw .cpanel{bottom:auto;height:100vh;height:100lvh}
 .cartw .cfoot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 @supports (height:100lvh){.cartw .cfoot{padding-bottom:calc(18px + env(safe-area-inset-bottom) + (100lvh - 100dvh))}}
+
+.ctoast{transform:translate(-50%,calc(100% + 60px));opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .35s}
+.ctoast.show{opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+/* paint past the bottom edge so nothing shows behind Safari's toolbar */
+.cartw .cfoot{box-shadow:0 400px 0 400px #FBFAF6}
+.cartw .cbg{box-shadow:0 0 0 100vmax rgba(10,18,14,.55)}
+.cartw{overflow:visible}.cartw .cpanel{overflow:visible}.cartw .cbody{overflow:auto;overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -1205,7 +1212,7 @@ header .wrap > .btn{margin-left:8px}
   drawBadge();
 })();
 </script>
-<script src="wheel.js?v=20261211np"></script>
+<script src="wheel.js?v=20261211sc"></script>
 
 <script>
 (function(){

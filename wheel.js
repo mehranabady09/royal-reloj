@@ -54,9 +54,10 @@
   .rw{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;
     background:radial-gradient(ellipse at 50% 40%,rgba(31,58,46,.92),rgba(6,12,9,.96));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .rw.on{display:flex;animation:rwFade .35s ease}
-  .rw{touch-action:none;overscroll-behavior:contain}
+  .rw{touch-action:pan-y;overscroll-behavior:contain}
+  .rw-box{max-height:calc(100dvh - 32px)}
   .rw-box{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-  .rw-stage,.rw-stage *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .rw-stage,.rw-stage *{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .rw-stage img,.rw-stage svg{pointer-events:none;-webkit-user-drag:none}
   .rw-hub{pointer-events:auto}
   @keyframes rwFade{from{opacity:0}}
