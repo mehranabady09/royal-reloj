@@ -853,8 +853,8 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
   </div>
 </div>
 
-<script src="photos.js?v=20261210c"></script>
-<script src="catalogue.js?v=20261210c"></script>
+<script src="photos.js?v=20261211sc"></script>
+<script src="catalogue.js?v=20261211sc"></script>
 <script>
 (function(){
   var WA = window.WHATSAPP, PH = window.PHOTOS || {}, SCP = window.SC_PHOTOS || {};
@@ -884,7 +884,7 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
           galleries.push({ name: full, model: m.name, brand: brand, group: g.title, pics: aaaPics, aaaPics: aaaPics, scPics: scPics, photo: m.photo, top: m.top, moissanite: !!g.moissanite, p: p });
           var badge = sc ? '<span class="badge scb">SUPERCLONE</span>' : (m.nuevo ? '<span class="badge new">NUEVO</span>' : m.video ? '<span class="badge vid">▶ VÍDEO</span>' : (m.top ? '<span class="badge">MÁS VENDIDO</span>' : ''));
           var pic = pics.length
-            ? '<img src="img/thumb/' + (sc && scPics ? 'sc-' : '') + m.photo + '.webp?v=20261210c" alt="' + esc(full) + '" loading="lazy" width="560" height="560">' + ((sc && scPics ? scPics : pics).length > 1 ? '<span class="count">' + (sc && scPics ? scPics : pics).length + ' fotos</span>' : '')
+            ? '<img src="img/thumb/' + (sc && scPics ? 'sc-' : '') + m.photo + '.webp?v=20261211sc" alt="' + esc(full) + '" loading="lazy" width="560" height="560">' + ((sc && scPics ? scPics : pics).length > 1 ? '<span class="count">' + (sc && scPics ? scPics : pics).length + ' fotos</span>' : '')
             : '<span class="ph">Foto próximamente</span>';
           var rows, msg;
           if (g.moissanite) {
@@ -1011,7 +1011,7 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
     h += '<p class="note"' + kk() + '>Envío 24–48h a toda España · Contrareembolso, PayPal o transferencia · Showroom en Madrid</p>';
     var rel = galleries.filter(function(g){ return g !== item && g.group === item.group && g.pics.length; }).slice(0, 6);
     if (!rel.length) rel = galleries.filter(function(g){ return g !== item && g.brand === item.brand && g.pics.length; }).slice(0, 6);
-    if (rel.length) h += '<div class="rel"' + kk() + '><h4>También te puede gustar</h4><div>' + rel.map(function(r){ return '<button type="button" data-rel="' + galleries.indexOf(r) + '"><img src="img/thumb/' + r.photo + '.webp?v=20261210c" alt="" loading="lazy">' + esc(r.model) + '</button>'; }).join('') + '</div></div>';
+    if (rel.length) h += '<div class="rel"' + kk() + '><h4>También te puede gustar</h4><div>' + rel.map(function(r){ return '<button type="button" data-rel="' + galleries.indexOf(r) + '"><img src="img/thumb/' + r.photo + '.webp?v=20261211sc" alt="" loading="lazy">' + esc(r.model) + '</button>'; }).join('') + '</div></div>';
     return h;
   }
   function renderInfo(animate){ info.innerHTML = infoHTML(); if (!animate) info.querySelectorAll(':scope>*').forEach(function(x){ x.style.animation = 'none'; x.style.opacity = 1; x.style.transform = 'none'; }); }
@@ -1264,7 +1264,7 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
     mChips.innerHTML = brands.map(function(b, k){ return '<button type="button" aria-pressed="' + (k ? 'false' : 'true') + '">' + esc(b) + '</button>'; }).join('');
     function drawM(f){
       mRow.innerHTML = items.filter(function(i){ return f === 'Todos' || i.brand === f; }).map(function(i){
-        return '<button class="mcard" type="button" data-g="' + slug(i.title) + '"><div class="im"><img src="img/thumb/' + i.photo + '.webp?v=20261210c" alt="" loading="lazy"><span class="n">' + i.n + (i.n === 1 ? ' modelo' : ' modelos') + '</span><span class="go" aria-hidden="true">→</span></div><h3>' + esc(i.title) + '</h3><small>' + esc(i.brand) + (i.from ? ' · desde <b>' + i.from + ' €</b>' : '') + '</small></button>';
+        return '<button class="mcard" type="button" data-g="' + slug(i.title) + '"><div class="im"><img src="img/thumb/' + i.photo + '.webp?v=20261211sc" alt="" loading="lazy"><span class="n">' + i.n + (i.n === 1 ? ' modelo' : ' modelos') + '</span><span class="go" aria-hidden="true">→</span></div><h3>' + esc(i.title) + '</h3><small>' + esc(i.brand) + (i.from ? ' · desde <b>' + i.from + ' €</b>' : '') + '</small></button>';
       }).join('');
       mRow.scrollLeft = 0;
     }
