@@ -32,7 +32,29 @@
     else { price = opt === 'box' ? p.box : opt === 'two' ? p.two : p.aaa; v = opt === 'box' ? 'AAA+ con caja y docs' : opt === 'two' ? 'AAA+ · 2 unidades' : 'AAA+ sin caja'; }
     var aaa = (!item.moissanite && !sc) ? (opt === 'two' ? 2 : 1) : 0;
     var img = 'img/thumb/' + ((sc && item.scPics) ? 'sc-' : '') + item.photo + '.webp';
-    return { id: item.photo + '|' + v, slug: item.photo, name: item.name, v: v, price: price == null ? null : +price, aaa: aaa, img: img, q: 1 };
+    var num = function(x){ return x == null ? null : +x; }, opts = null;
+    // box / no box choice the customer can change in the basket
+    if (item.moissanite) opts = [{ k: 'Sin caja', v: 'Superclone', price: num(p.sc) }, { k: 'Con caja y GRA', v: 'Con caja y GRA', price: num(p.box) }];
+    else if (!sc && opt !== 'two') opts = [{ k: 'Sin caja', v: 'AAA+ sin caja', price: num(p.aaa) }, { k: 'Con caja', v: 'AAA+ con caja y docs', price: num(p.box) }];
+    if (opts && opts.some(function(o){ return o.price == null; })) opts = null;
+    return { id: item.photo + '|' + v, slug: item.photo, name: item.name, v: v, price: num(price), aaa: aaa, img: img, q: 1, opts: opts };
+  };
+  // switch a basket line between its options (e.g. sin caja / con caja)
+  C.setOpt = function(cart, i, k){
+    var l = cart[i], o = l && l.opts && l.opts[k]; if (!o) return cart;
+    var id = l.slug + '|' + o.v; if (id === l.id) return cart;
+    var dup = cart.filter(function(x){ return x.id === id; })[0];
+    if (dup) { dup.q += l.q; cart.splice(i, 1); }
+    else { l.v = o.v; l.price = o.price; l.id = id; }
+    return cart;
+  };
+  C.optsHTML = function(l, i){
+    if (!l.opts) return '';
+    var base = l.opts[0].price;
+    return '<span class="copts" role="group" aria-label="Caja">' + l.opts.map(function(o, k){
+      var on = o.v === l.v, diff = o.price - base;
+      return '<button type="button" data-opt-i="' + i + '" data-opt-k="' + k + '" aria-pressed="' + on + '"' + (on ? ' class="on"' : '') + '>' + o.k + (k && diff > 0 ? ' +' + diff + ' €' : '') + '</button>';
+    }).join('') + '</span>';
   };
   window.RRC = C;
 })();

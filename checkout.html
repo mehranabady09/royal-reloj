@@ -82,6 +82,11 @@ input:focus,textarea:focus{outline:2px solid var(--g7);outline-offset:0;border-c
   main{padding:20px 14px calc(40px + env(safe-area-inset-bottom))}
   .box{padding:18px}
 }
+.copts{display:inline-flex;gap:4px;background:#F1EEE6;border-radius:99px;padding:3px;margin:4px 0 2px;width:max-content;max-width:100%}
+.copts button{border:0;background:none;color:#5E6A64;font:600 11.5px/1 Inter,sans-serif;padding:6px 10px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.copts button.on{background:#fff;color:#14181A;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.line .copts{max-width:100%}
+@media(max-width:480px){.line{grid-template-columns:60px 1fr;row-gap:8px}.line .qty{grid-column:2}}
 </style>
 </head>
 <body>
@@ -90,7 +95,7 @@ input:focus,textarea:focus{outline:2px solid var(--g7);outline-offset:0;border-c
 <main id="app"></main>
 
 <script src="catalogue.js?v=20261211cv"></script>
-<script src="cart-core.js?v=20261211sh"></script>
+<script src="cart-core.js?v=20261211bx"></script>
 <script>
 (function(){
   var C = window.RRC, eur = C.eur, app = document.getElementById('app');
@@ -132,7 +137,7 @@ input:focus,textarea:focus{outline:2px solid var(--g7);outline-offset:0;border-c
     // summary
     h += '<aside class="sum box"><h2>Tu pedido <small style="font:400 14px Inter;color:var(--mute)">(' + t.count + ')</small></h2>';
     if (t.offerOn) h += '<div class="offer' + (t.gift ? ' ok' : '') + '">' + (t.gift ? '🎁 ¡Tienes un reloj AAA+ gratis! Ya está descontado.' : '🎄 Navidad: añade ' + t.need + ' reloj' + (t.need > 1 ? 'es' : '') + ' AAA+ más y el 5º es gratis. <a href="index.html#catalogue">Añadir</a>') + '</div>';
-    h += cart.map(function(l, i){ return '<div class="line"><img src="' + esc(l.img) + '?v=20261211cv" alt=""><div class="li"><b>' + esc(l.name) + '</b><small>' + esc(l.v) + '</small><span class="pr">' + (l.price == null ? 'Consultar' : eur(l.price * l.q)) + '</span></div><div class="qty"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Quitar uno">−</button><span>' + l.q + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Añadir uno">+</button></div></div>'; }).join('');
+    h += cart.map(function(l, i){ return '<div class="line"><img src="' + esc(l.img) + '?v=20261211cv" alt=""><div class="li"><b>' + esc(l.name) + '</b>' + (l.opts ? C.optsHTML(l, i) : '<small>' + esc(l.v) + '</small>') + '<span class="pr">' + (l.price == null ? 'Consultar' : eur(l.price * l.q)) + '</span></div><div class="qty"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Quitar uno">−</button><span>' + l.q + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Añadir uno">+</button></div></div>'; }).join('');
     h += '<div class="rows"><div class="row"><span>Subtotal</span><b>' + eur(t.sub) + (t.ask ? ' + a consultar' : '') + '</b></div>';
     if (t.gift) h += '<div class="row g"><span>Regalo de Navidad (5º reloj)</span><b>−' + eur(t.gift) + '</b></div>';
     if (t.disc) h += '<div class="row g"><span>Descuento ' + MN[form.method] + '</span><b>−' + eur(t.disc) + '</b></div>';
@@ -167,6 +172,7 @@ input:focus,textarea:focus{outline:2px solid var(--g7);outline-offset:0;border-c
 
   app.addEventListener('click', function(e){
     var t = e.target;
+    var ob = t.closest('[data-opt-i]'); if (ob) { read(); C.save(C.setOpt(C.load(), +ob.dataset.optI, +ob.dataset.optK)); render(); return; }
     var q = t.closest('[data-q]'); if (q) { read(); var cart = C.load(), l = cart[+q.dataset.q]; l.q += +q.dataset.d; if (l.q < 1) cart.splice(+q.dataset.q, 1); C.save(cart); render(); return; }
     var md = t.closest('[data-mode]'); if (md) { read(); form.mode = md.dataset.mode; fix(); render(); return; }
     if (t.closest('[data-send]')) { send(); return; }

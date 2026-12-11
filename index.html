@@ -621,6 +621,9 @@ header .wrap > .btn{margin-left:8px}
 .cartw .cfoot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 @supports (height:100lvh){.cartw .cfoot{padding-bottom:calc(18px + env(safe-area-inset-bottom) + (100lvh - 100dvh))}}
 
+.copts{display:inline-flex;gap:4px;background:#F1EEE6;border-radius:99px;padding:3px;margin:4px 0 2px;width:max-content;max-width:100%}
+.copts button{border:0;background:none;color:#5E6A64;font:600 11.5px/1 Inter,sans-serif;padding:6px 10px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.copts button.on{background:#fff;color:#14181A;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .ctoast{transform:translate(-50%,calc(100% + 60px));opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .35s}
 .ctoast.show{opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
 /* paint past the bottom edge so nothing shows behind Safari's toolbar */
@@ -928,7 +931,7 @@ header .wrap > .btn{margin-left:8px}
 
 <script src="photos.js?v=20261211cv"></script>
 <script src="catalogue.js?v=20261211cv"></script>
-<script src="cart-core.js?v=20261211sh"></script>
+<script src="cart-core.js?v=20261211bx"></script>
 <script>
 (function(){
   var WA = window.WHATSAPP, PH = window.PHOTOS || {}, SCP = window.SC_PHOTOS || {};
@@ -1196,7 +1199,7 @@ header .wrap > .btn{margin-left:8px}
     if (!cart.length) { body.innerHTML = '<div class="cempty">' + bag + '<p>Tu cesta está vacía.</p><a class="btn btn-y" href="#catalogue" data-cclose>Ver relojes</a></div>'; foot.innerHTML = ''; return; }
     var h = '';
     if (t.offerOn) h += '<div class="coffer' + (t.gift ? ' ok' : '') + '">' + (t.gift ? '🎁 ¡Tienes un reloj AAA+ gratis! Ya está descontado.' : '🎄 Navidad: añade ' + t.need + ' reloj' + (t.need > 1 ? 'es' : '') + ' AAA+ más y el 5º es gratis.') + '</div>';
-    h += cart.map(function(l, i){ return '<div class="cline"><img src="' + l.img + '?v=20261211cv" alt=""><div class="ci"><b>' + esc(l.name) + '</b><small>' + esc(l.v) + '</small><span class="cp">' + (l.price == null ? 'Consultar' : eur(l.price)) + '</span></div><div class="cq"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Quitar uno">−</button><span>' + l.q + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Añadir uno">+</button></div></div>'; }).join('');
+    h += cart.map(function(l, i){ return '<div class="cline"><img src="' + l.img + '?v=20261211cv" alt=""><div class="ci"><b>' + esc(l.name) + '</b>' + (l.opts ? C.optsHTML(l, i) : '<small>' + esc(l.v) + '</small>') + '<span class="cp">' + (l.price == null ? 'Consultar' : eur(l.price)) + '</span></div><div class="cq"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Quitar uno">−</button><span>' + l.q + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Añadir uno">+</button></div></div>'; }).join('');
     body.innerHTML = h;
     foot.innerHTML = '<div class="srow"><span>Subtotal</span><b>' + eur(t.sub) + (t.ask ? ' + a consultar' : '') + '</b></div>' +
       (t.gift ? '<div class="srow gift"><span>🎁 Regalo de Navidad (5º reloj)</span><b>−' + eur(t.gift) + '</b></div>' : '') +
@@ -1207,6 +1210,7 @@ header .wrap > .btn{margin-left:8px}
   cw.addEventListener('click', function(e){
     var t = e.target;
     if (t.closest('[data-cclose]')) { if (!t.closest('a[href^="#"]')) e.preventDefault(); closeCart(); return; }
+    var ob = t.closest('[data-opt-i]'); if (ob) { C.save(C.setOpt(C.load(), +ob.dataset.optI, +ob.dataset.optK)); drawBadge(); drawCart(); return; }
     var q = t.closest('[data-q]'); if (q) { var cart = C.load(), l = cart[+q.dataset.q]; l.q += +q.dataset.d; if (l.q < 1) cart.splice(+q.dataset.q, 1); C.save(cart); drawBadge(); drawCart(); return; }
     if (t.closest('[data-checkout]')) goCheckout();
   });
