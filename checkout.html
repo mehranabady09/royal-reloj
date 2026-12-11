@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finalizar pedido | Royal Reloj</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13241C">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g9:#0E1B15;--g8:#13241C;--g7:#1F3A2E;--y:#FFD400;--cream:#F4F1EA;--ink:#14181A;--mute:#5E6A64;--line:#E2DDD2;--ok:#1E7B3C;--wa:#25D366}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--g7)}
+button{font:inherit;color:var(--ink)}
+header{background:var(--g8);position:sticky;top:0;z-index:5}
+header .in{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{color:var(--cream);text-decoration:none;font:800 21px Outfit,Inter,sans-serif;letter-spacing:.01em}
+.logo span{color:var(--y)}
+.back{color:var(--cream);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border:1px solid rgba(244,241,234,.3);border-radius:99px;white-space:nowrap}
+.back:hover{background:rgba(255,255,255,.08)}
+.trust{background:var(--g9);color:#C9D3CD;font-size:13px;text-align:center;padding:7px 12px}
+.trust b{color:var(--cream);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 70px}
+h1{font:800 36px/1.1 Outfit,Inter,sans-serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.box+.box{margin-top:16px}
+h2{font:700 19px/1.2 Outfit,Inter,sans-serif;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2 i{font-style:normal;width:26px;height:26px;border-radius:99px;background:var(--g8);color:var(--y);font:700 13px/26px Inter,sans-serif;text-align:center;flex:none}
+label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--ink)}
+.fld{margin-bottom:12px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--g7);outline-offset:0;border-color:transparent}
+.err{border-color:#C8102E!important;background:#FFF5F6}
+.two{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px;cursor:pointer;text-align:left;display:grid;gap:2px}
+.seg button b{font-size:15px}.seg button small{color:var(--mute);font-size:13px}
+.seg button.on{border-color:var(--g7);background:#F3F7F4;box-shadow:inset 0 0 0 1px var(--g7)}
+.hint{margin:0;font-size:14px;color:var(--mute);background:var(--cream);border-radius:10px;padding:12px 14px}
+.pm{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;margin-bottom:10px}
+.pm.on{border-color:var(--g7);background:#F3F7F4;box-shadow:inset 0 0 0 1px var(--g7)}
+.pm input{width:auto;margin:3px 0 0;accent-color:var(--g7)}
+.pm span{display:grid;gap:2px}.pm b{font-size:15px}.pm small{color:var(--mute);font-size:13px}
+.pm .tag{margin-left:auto;font-size:12px;font-weight:700;color:var(--g7);background:#E6F0EA;border-radius:99px;padding:3px 9px;white-space:nowrap;align-self:center}
+.sum{position:sticky;top:84px}
+.offer{background:#FFF7D1;border:1px solid #F1DE8A;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.offer.ok{background:#E6F4EA;border-color:#B9DFC4}
+.line{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img{width:60px;height:60px;object-fit:cover;border-radius:10px;background:var(--cream)}
+.li{display:grid;gap:1px;min-width:0}.li b{font-size:14.5px}.li small{color:var(--mute);font-size:12.5px}.li .pr{font-weight:600;font-size:14px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;line-height:1}
+.qty span{min-width:16px;text-align:center;font-weight:600}
+.rows{padding-top:12px;display:grid;gap:7px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.row b{color:var(--ink);font-weight:600;text-align:right}
+.row.g span,.row.g b{color:var(--ok)}
+.row.tot{font-size:19px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}.row.tot b{font-weight:800}
+.send{width:100%;border:0;border-radius:99px;min-height:56px;background:var(--wa);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;margin-top:16px}
+.send:hover{filter:brightness(.96)}
+.send svg{width:22px;height:22px}
+.fine{font-size:12.5px;color:var(--mute);text-align:center;margin:10px 0 0}.fine a{color:inherit}
+.secure{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:12px}
+.empty,.done{text-align:center;padding:70px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;max-width:560px;margin:10px auto}
+.empty svg,.done svg{width:52px;height:52px;color:var(--mute)}.done svg{color:var(--ok)}
+.empty h2,.done h2{justify-content:center;font-size:24px;margin:12px 0 6px}
+.empty p,.done p{color:var(--mute);margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--y);color:var(--g9);font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.lk{background:none;border:0;color:var(--g7);text-decoration:underline;cursor:pointer;font-size:14px;margin-top:12px}
+.mtot{display:none}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .sum{position:static;order:-1}
+  h1{font-size:28px}
+  main{padding:20px 14px 110px}
+  .box{padding:18px}
+  .mtot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;box-shadow:0 -8px 30px rgba(0,0,0,.08)}
+  .mtot div{display:grid;line-height:1.2}.mtot small{color:var(--mute);font-size:12px}.mtot b{font-size:18px}
+  .mtot .send{margin:0;flex:1;min-height:50px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="index.html">ROYAL <span>RELOJ</span></a><a class="back" href="index.html#catalogue">← Seguir comprando</a></div></header>
+<div class="trust"><b>Nada se paga en la web</b> · Te confirmamos stock y pago por WhatsApp · Envío 24–48 h</div>
+<main id="app"></main>
+
+<script src="catalogue.js?v=20261211cv"></script>
+<script src="cart-core.js?v=20261211co"></script>
+<script>
+(function(){
+  var C = window.RRC, eur = C.eur, app = document.getElementById('app');
+  var WA = window.WHATSAPP || '34671276483';
+  var waUrl = function(msg){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var waIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.1 4.5c1.9.8 2.6.9 3.6.7a3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8m8.4-18.3A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7a11.9 11.9 0 0 0 5.7 1.5A11.9 11.9 0 0 0 20.4 3.5"/></svg>';
+  var bag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
+  var MN = { cod: 'Contrareembolso', bizum: 'Bizum', transfer: 'Transferencia', paypal: 'PayPal', cash: 'Efectivo en el showroom' };
+
+  var form = { name: '', phone: '', mode: 'ship', addr: '', cp: '', city: '', method: 'cod', note: '' };
+  try { var sf = JSON.parse(localStorage.getItem('rr_form') || 'null'); if (sf) for (var k in sf) if (k in form && k !== 'note') form[k] = sf[k]; } catch (e) {}
+  fix();
+
+  function fix(){ if (form.mode === 'pickup' && form.method === 'cod') form.method = 'cash'; if (form.mode === 'ship' && form.method === 'cash') form.method = 'cod'; if (form.method === 'bizum') form.method = form.mode === 'ship' ? 'cod' : 'cash'; }
+  function read(){
+    var f = document.getElementById('f'); if (!f) return;
+    ['name','phone','addr','cp','city','note'].forEach(function(k){ if (f.elements[k]) form[k] = f.elements[k].value.trim(); });
+    var r = f.querySelector('input[name=pm]:checked'); if (r) form.method = r.value;
+    try { localStorage.setItem('rr_form', JSON.stringify({ name: form.name, phone: form.phone, mode: form.mode, addr: form.addr, cp: form.cp, city: form.city, method: form.method })); } catch (e) {}
+  }
+  function pm(v, label, sub, tag){ return '<label class="pm' + (form.method === v ? ' on' : '') + '"><input type="radio" name="pm" value="' + v + '"' + (form.method === v ? ' checked' : '') + '><span><b>' + label + '</b><small>' + sub + '</small></span>' + (tag ? '<em class="tag">' + tag + '</em>' : '') + '</label>'; }
+
+  function render(){
+    var cart = C.load();
+    if (!cart.length) { app.innerHTML = '<div class="empty">' + bag + '<h2>Tu cesta está vacía</h2><p>Añade algún reloj y vuelve aquí para terminar el pedido.</p><a class="btn" href="index.html#catalogue">Ver relojes</a></div>'; return; }
+    var t = C.totals(cart, form.method), pd = C.PAY_DISCOUNT ? Math.round(C.PAY_DISCOUNT * 100) + '% dto.' : '';
+    var h = '<h1>Finalizar pedido</h1><p class="sub">Rellena tus datos y envíanos el pedido por WhatsApp. Te respondemos en minutos.</p><div class="grid"><form id="f" novalidate>';
+    h += '<div class="box"><h2><i>1</i>Tus datos</h2><div class="fld"><label class="f" for="name">Nombre y apellidos</label><input id="name" name="name" autocomplete="name" value="' + esc(form.name) + '"></div><div class="fld"><label class="f" for="phone">Teléfono</label><input id="phone" name="phone" type="tel" autocomplete="tel" value="' + esc(form.phone) + '"></div></div>';
+    h += '<div class="box"><h2><i>2</i>Entrega</h2><div class="seg"><button type="button" data-mode="ship" class="' + (form.mode === 'ship' ? 'on' : '') + '"><b>Envío a domicilio</b><small>24–48 h a toda España</small></button><button type="button" data-mode="pickup" class="' + (form.mode === 'pickup' ? 'on' : '') + '"><b>Recogida en el showroom</b><small>Pasas a recogerlo en persona</small></button></div>';
+    if (form.mode === 'ship') h += '<div class="fld"><label class="f" for="addr">Dirección</label><input id="addr" name="addr" placeholder="Calle, número, piso" autocomplete="street-address" value="' + esc(form.addr) + '"></div><div class="two"><div class="fld"><label class="f" for="cp">Código postal</label><input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" value="' + esc(form.cp) + '"></div><div class="fld"><label class="f" for="city">Ciudad / provincia</label><input id="city" name="city" autocomplete="address-level2" value="' + esc(form.city) + '"></div></div>';
+    else h += '<p class="hint">Te escribimos por WhatsApp para confirmar el día y la hora de recogida en el showroom.</p>';
+    h += '</div><div class="box"><h2><i>3</i>Forma de pago</h2>';
+    if (form.mode === 'ship') h += pm('cod', 'Contrareembolso', 'Pagas al recibir el paquete', '+' + C.COD_FEE + ' €');
+    h += pm('transfer', 'Transferencia bancaria', 'Te enviamos los datos por WhatsApp', pd);
+    h += pm('paypal', 'PayPal', 'Te enviamos el enlace por WhatsApp');
+    if (form.mode === 'pickup') h += pm('cash', 'Efectivo', 'Pagas al recoger en el showroom');
+    h += '</div><div class="box"><h2><i>4</i>Comentario <small style="font:400 13px Inter;color:var(--mute)">(opcional)</small></h2><textarea name="note" rows="3" placeholder="Talla de muñeca, horario de entrega, preguntas...">' + esc(form.note) + '</textarea></div></form>';
+    // summary
+    h += '<aside class="sum box"><h2>Tu pedido <small style="font:400 14px Inter;color:var(--mute)">(' + t.count + ')</small></h2>';
+    if (t.offerOn) h += '<div class="offer' + (t.gift ? ' ok' : '') + '">' + (t.gift ? '🎁 ¡Tienes un reloj AAA+ gratis! Ya está descontado.' : '🎄 Navidad: añade ' + t.need + ' reloj' + (t.need > 1 ? 'es' : '') + ' AAA+ más y el 5º es gratis. <a href="index.html#catalogue">Añadir</a>') + '</div>';
+    h += cart.map(function(l, i){ return '<div class="line"><img src="' + esc(l.img) + '?v=20261211cv" alt=""><div class="li"><b>' + esc(l.name) + '</b><small>' + esc(l.v) + '</small><span class="pr">' + (l.price == null ? 'Consultar' : eur(l.price * l.q)) + '</span></div><div class="qty"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Quitar uno">−</button><span>' + l.q + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Añadir uno">+</button></div></div>'; }).join('');
+    h += '<div class="rows"><div class="row"><span>Subtotal</span><b>' + eur(t.sub) + (t.ask ? ' + a consultar' : '') + '</b></div>';
+    if (t.gift) h += '<div class="row g"><span>Regalo de Navidad (5º reloj)</span><b>−' + eur(t.gift) + '</b></div>';
+    if (t.disc) h += '<div class="row g"><span>Descuento ' + MN[form.method] + '</span><b>−' + eur(t.disc) + '</b></div>';
+    if (t.fee) h += '<div class="row"><span>Suplemento contrareembolso</span><b>' + eur(t.fee) + '</b></div>';
+    h += '<div class="row"><span>Envío</span><b>' + (form.mode === 'pickup' ? 'Recogida en showroom' : 'Te lo confirmamos') + '</b></div>';
+    h += '<div class="row tot"><span>Total</span><b>' + eur(t.total) + (t.ask ? ' + consultar' : '') + '</b></div></div>';
+    h += '<button type="button" class="send" data-send>' + waIcon + 'Enviar pedido por WhatsApp</button>';
+    h += '<p class="fine">Al enviar aceptas las <a href="legal.html#condiciones" target="_blank" rel="noopener">condiciones de venta</a> y la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</p>';
+    h += '<div class="secure"><span>✓ Sin pago online</span><span>✓ Cambio en 14 días</span><span>✓ Garantía incluida</span></div></aside></div>';
+    h += '<div class="mtot"><div><small>Total</small><b>' + eur(t.total) + '</b></div><button type="button" class="send" data-send>' + waIcon + 'Enviar pedido</button></div>';
+    app.innerHTML = h;
+  }
+
+  function send(){
+    read(); fix();
+    var f = document.getElementById('f'), bad = [];
+    ['name','phone'].concat(form.mode === 'ship' ? ['addr','cp','city'] : []).forEach(function(k){ var el = f.elements[k], ok = form[k].length > 1; el.classList.toggle('err', !ok); if (!ok) bad.push(el); });
+    if (bad.length) { bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); bad[0].focus({ preventScroll: true }); return; }
+    var cart = C.load(), t = C.totals(cart, form.method), L = ['Hola, quiero hacer este pedido:', ''];
+    cart.forEach(function(l){ L.push('• ' + l.q + '× ' + l.name + ' (' + l.v + ')' + (l.price == null ? ' — consultar precio' : ' — ' + eur(l.price * l.q))); });
+    L.push('');
+    if (t.gift) L.push('Regalo de Navidad (5º reloj AAA+): −' + eur(t.gift));
+    if (t.disc) L.push('Descuento ' + MN[form.method] + ': −' + eur(t.disc));
+    if (t.fee) L.push('Suplemento contrareembolso: ' + eur(t.fee));
+    L.push('Total: ' + eur(t.total) + (t.ask ? ' + modelos a consultar' : ''), '');
+    L.push('Nombre: ' + form.name, 'Teléfono: ' + form.phone);
+    L.push(form.mode === 'ship' ? 'Envío a: ' + form.addr + ', ' + form.cp + ' ' + form.city : 'Recogida en el showroom');
+    L.push('Pago: ' + MN[form.method]);
+    if (form.note) L.push('Comentario: ' + form.note);
+    window.open(waUrl(L.join('\n')), '_blank', 'noopener');
+    app.innerHTML = '<div class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><h2>¡Pedido preparado!</h2><p>Pulsa <b>enviar</b> en WhatsApp y te confirmamos stock y pago en unos minutos.<br>¿No se ha abierto WhatsApp? <a href="' + waUrl(L.join('\n')) + '" target="_blank" rel="noopener">Ábrelo aquí</a>.</p><a class="btn" href="index.html" data-clear>Volver a la tienda</a><br><button type="button" class="lk" data-back>Editar el pedido</button></div>';
+    window.scrollTo(0, 0);
+  }
+
+  app.addEventListener('click', function(e){
+    var t = e.target;
+    var q = t.closest('[data-q]'); if (q) { read(); var cart = C.load(), l = cart[+q.dataset.q]; l.q += +q.dataset.d; if (l.q < 1) cart.splice(+q.dataset.q, 1); C.save(cart); render(); return; }
+    var md = t.closest('[data-mode]'); if (md) { read(); form.mode = md.dataset.mode; fix(); render(); return; }
+    if (t.closest('[data-send]')) { send(); return; }
+    if (t.closest('[data-clear]')) { C.save([]); return; }
+    if (t.closest('[data-back]')) { render(); return; }
+  });
+  app.addEventListener('change', function(e){ if (e.target.name === 'pm') { read(); render(); } });
+  app.addEventListener('input', function(e){ if (e.target.classList.contains('err') && e.target.value.trim().length > 1) e.target.classList.remove('err'); });
+  window.addEventListener('pageshow', render);
+  render();
+})();
+</script>
+</body>
+</html>

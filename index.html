@@ -572,6 +572,45 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
 .card .btn svg{flex:none}
 @media (prefers-reduced-motion: reduce){.lights i,.tcard .mus span,.tcard .disc{animation:none}}
 
+.cartbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:40px;border-radius:999px;border:1px solid rgba(244,241,234,.25);background:transparent;color:var(--cream);cursor:pointer;margin-left:auto}
+.cartbtn svg{width:21px;height:21px}.cartbtn b{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--y);color:var(--g9);font-size:11px;line-height:19px;text-align:center;display:none}.cartbtn.has b{display:block}
+header .wrap > .btn{margin-left:8px}
+.cartw{position:fixed;inset:0;z-index:300}.cartw .cbg{position:absolute;inset:0;background:rgba(10,18,14,.55);opacity:0;transition:opacity .3s}
+.cartw .cpanel{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+.cartw.show .cbg{opacity:1}.cartw.show .cpanel{transform:none}
+.chead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}.chead h3{margin:0;font:700 20px Outfit,Inter,sans-serif}
+.cx{border:0;background:var(--cream);color:var(--ink);width:36px;height:36px;border-radius:99px;cursor:pointer;font-size:15px}
+.cbody{flex:1;overflow:auto;padding:14px 20px}.cfoot{border-top:1px solid var(--line);padding:14px 20px 18px;display:grid;gap:8px;background:#FBFAF6}
+.coffer{background:#FFF7D1;border:1px solid #F1DE8A;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}.coffer.ok{background:#E6F4EA;border-color:#B9DFC4}
+.cline{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cline img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--cream)}.ci{display:grid;gap:2px;min-width:0}.ci b{font-size:14.5px}.ci small{color:var(--mute);font-size:12.5px}.cp{font-weight:600;font-size:14px}
+.cq{display:flex;align-items:center;gap:6px}.cq button{width:30px;height:30px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-size:16px}.cq span{min-width:18px;text-align:center;font-weight:600}
+.srow{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}.srow b{color:var(--ink);font-weight:600;text-align:right}.srow.gift b,.srow.gift span{color:#1E7B3C}.srow.tot{font-size:17px;color:var(--ink);border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.srow.tot b{font-weight:800}
+.cgo{width:100%;min-height:52px;margin-top:6px}.cfoot .wa{background:#25D366;color:#fff}
+.clink{border:0;background:none;color:var(--g7);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px;justify-self:center}
+.cfine{font-size:12px;color:var(--mute);margin:0;text-align:center}.cfine a{color:inherit}
+.cempty{display:grid;justify-items:center;gap:12px;text-align:center;padding:50px 10px;color:var(--mute)}.cempty svg{width:46px;height:46px}.cempty.done svg{color:#1E7B3C}
+#cForm fieldset{border:0;padding:0;margin:0 0 16px;display:grid;gap:8px}#cForm legend{font:700 15px Outfit,Inter,sans-serif;margin-bottom:8px;color:var(--ink)}
+#cForm input:not([type=radio]),#cForm textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}#cForm .err{border-color:#C8102E;background:#FFF5F6}
+#cForm .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}#cForm .hint{margin:0;font-size:13.5px;color:var(--mute)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cream);padding:4px;border-radius:12px}.seg button{border:0;background:none;padding:10px;border-radius:9px;font:600 14px Inter,sans-serif;cursor:pointer;color:var(--mute)}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pm{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}.pm.on{border-color:var(--g7);background:#F3F7F4}.pm input{margin-top:3px;accent-color:var(--g7)}.pm span{display:grid;gap:2px}.pm b{font-size:14.5px}.pm small{color:var(--mute);font-size:12.5px}
+.pd .acts .addc{gap:8px}.pd .acts .addc.added{background:#1E7B3C;color:#fff}.pd .acts .shr{margin-top:2px}
+.card .cacts{margin-top:auto;display:grid;grid-template-columns:1fr auto;gap:6px}
+.card .cacts .btn{margin-top:0;min-height:44px}
+.card .cbuy{background:var(--y);color:var(--g9);font-weight:700}.card .cbuy:hover{background:#FFE14D}
+.card .cadd{background:#fff;color:var(--g8);border:1.5px solid var(--g8);padding:0 12px;gap:6px}.card .cadd:hover{background:var(--cream)}
+.card .cadd svg{width:18px;height:18px}.card .cadd.ok{background:#1E7B3C;border-color:#1E7B3C;color:#fff}
+.card .cwa{margin-top:0;background:transparent;color:var(--g8);border:1px solid var(--line);min-height:38px;font-size:13px}.card .cwa:hover{background:#E9F8EE;color:#0F6B33}.card .cwa svg{color:#25D366}
+@media(max-width:600px){.card .cacts .btn{min-height:40px;font-size:12.5px}.card .cadd{padding:0 10px}.card .cwa{min-height:34px;font-size:12px}}
+.pd .acts .addc{background:#fff;color:var(--g8);border:1.5px solid var(--g8)}
+.ctoast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:320;background:var(--g9);color:var(--cream);border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;font-size:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 24px)}
+.ctoast.show{transform:translate(-50%,0)}.ctoast button{border:0;background:var(--y);color:var(--g9);font:700 13px Inter,sans-serif;border-radius:99px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.bcard .im .n{background:var(--cream)}
+.bcard .im{background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.bcard .im .logo{width:80%;aspect-ratio:2/1;background:url(img/brands.webp?v=20261211co) no-repeat;background-size:100% 600%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bcard:hover .im .logo{transform:scale(1.06)}
+.bcard .wm{font:800 30px/1 Outfit,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -693,10 +732,9 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
 <section class="models" id="modelos">
   <div class="wrap">
     <div class="row-head">
-      <div class="head"><span class="eyebrow">Atajo</span><h2>Busca por modelo</h2><p>Elige un modelo y te llevamos directo a todas sus versiones.</p></div>
+      <div class="head"><span class="eyebrow">Atajo</span><h2>Busca por marca</h2><p>Elige una marca y te llevamos directo a todos sus relojes.</p></div>
       <div class="arrows"><button type="button" data-scroll="#mRow" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-scroll="#mRow" data-dir="1" aria-label="Siguiente">→</button></div>
     </div>
-    <div class="chips" id="mChips" role="group" aria-label="Filtrar por marca"></div>
     <div class="hscroll" id="mRow"></div>
   </div>
 </section>
@@ -853,8 +891,9 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
   </div>
 </div>
 
-<script src="photos.js?v=20261211se"></script>
-<script src="catalogue.js?v=20261211se"></script>
+<script src="photos.js?v=20261211cv"></script>
+<script src="catalogue.js?v=20261211cv"></script>
+<script src="cart-core.js?v=20261211co"></script>
 <script>
 (function(){
   var WA = window.WHATSAPP, PH = window.PHOTOS || {}, SCP = window.SC_PHOTOS || {};
@@ -882,16 +921,16 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
           var pics = (m.photo && PH[m.photo]) ? PH[m.photo] : [];
           var aaaPics = (pics.length && brand === 'Rolex' && !g.moissanite) ? pics.concat(['rolex-caja']) : pics, scPics = (!g.moissanite && SCP[m.photo]) || null;
           galleries.push({ name: full, model: m.name, brand: brand, group: g.title, pics: aaaPics, aaaPics: aaaPics, scPics: scPics, photo: m.photo, top: m.top, moissanite: !!g.moissanite, p: p });
-          var badge = sc ? '<span class="badge scb">SUPERCLONE</span>' : (m.nuevo ? '<span class="badge new">NUEVO</span>' : m.video ? '<span class="badge vid">▶ VÍDEO</span>' : (m.top ? '<span class="badge">MÁS VENDIDO</span>' : ''));
+          var badge = sc ? '' : (m.nuevo ? '<span class="badge new">NUEVO</span>' : m.video ? '<span class="badge vid">▶ VÍDEO</span>' : (m.top ? '<span class="badge">MÁS VENDIDO</span>' : ''));
           var pic = pics.length
-            ? '<img src="img/thumb/' + (sc && scPics ? 'sc-' : '') + m.photo + '.webp?v=20261211se" alt="' + esc(full) + '" loading="lazy" width="560" height="560">' + ((sc && scPics ? scPics : pics).length > 1 ? '<span class="count">' + (sc && scPics ? scPics : pics).length + ' fotos</span>' : '')
+            ? '<img src="img/thumb/' + (sc && scPics ? 'sc-' : '') + m.photo + '.webp?v=20261211cv" alt="' + esc(full) + '" loading="lazy" width="560" height="560">' + ((sc && scPics ? scPics : pics).length > 1 ? '<span class="count">' + (sc && scPics ? scPics : pics).length + ' fotos</span>' : '')
             : '<span class="ph">Foto próximamente</span>';
           var rows, msg;
           if (g.moissanite) {
             rows = '<table class="prices"><tr class="sc"><td>Superclone</td><td>' + money(p.sc) + '</td></tr><tr><td>Con caja y GRA</td><td>' + money(p.box) + '</td></tr></table>';
             msg = 'Hola, me interesa el ' + full;
           } else if (sc) {
-            rows = '<div class="big"><span>Superclone</span><b>' + money(p.sc) + '</b></div><p class="incl">Movimiento clon · caja incluida</p>';
+            rows = '<div class="big"><span>Precio</span><b>' + money(p.sc) + '</b></div><p class="incl">Movimiento clon · caja incluida</p>';
             msg = 'Hola, me interesa el ' + full + ' Superclone';
           } else {
             rows = '<table class="prices"><tr><td>AAA+ sin caja</td><td>' + money(p.aaa) + '</td></tr><tr><td>Con caja<span class="xl"> y docs</span></td><td>' + money(p.box) + '</td></tr><tr class="sc"><td>Superclone</td><td>' + money(p.sc) + '</td></tr></table>';
@@ -900,7 +939,8 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
           html += '<article class="card" style="--i:' + Math.min(idx % 8, 8) + '"><button class="pic" type="button" data-g="' + idx + '" aria-label="Ver ' + esc(full) + '"' + (pics.length ? '' : ' disabled') + '>' +
             badge + pic + '</button>' +
             '<div class="body"><div class="b">' + esc(brand) + '</div><div class="n">' + esc(m.name) + '</div>' + (sc || g.moissanite ? '' : stockTag(m.photo)) + rows +
-            '<a class="btn" href="' + waUrl(msg) + '" target="_blank" rel="noopener">' + waIcon + 'Pedir<span class="xl"> por WhatsApp</span></a></div></article>';
+            '<div class="cacts"><button type="button" class="btn cbuy" data-cbuy data-i="' + idx + '">Comprar<span class="xl"> ya</span></button><button type="button" class="btn cadd" data-cadd data-i="' + idx + '" aria-label="Añadir ' + esc(full) + ' a la cesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M12 11v5M9.5 13.5h5"/></svg><span class="xl">Añadir</span></button></div>' +
+            '<a class="btn cwa" href="' + waUrl(msg) + '" target="_blank" rel="noopener">' + waIcon + 'Pedir<span class="xl"> por WhatsApp</span></a></div></article>';
           idx++;
         });
         html += '</div></div>';
@@ -1006,12 +1046,12 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
       : ['Movimiento automático japonés', 'Cristal de zafiro', 'Acero inoxidable', popt === 'box' ? 'Caja y documentos incluidos' : popt === 'two' ? 'Oferta 2 relojes AAA+' : 'Caja opcional'];
     h += '<ul class="feat"' + kk() + '>' + feats.map(function(f){ return '<li>' + tick + esc(f) + '</li>'; }).join('') + '</ul>';
     var label = item.moissanite ? (popt === 'box' ? ' (con caja y GRA)' : ' (Superclone)') : sc ? ' Superclone' : (popt === 'box' ? ' (AAA+ con caja y docs)' : popt === 'two' ? ' (oferta 2 unidades AAA+)' : ' (AAA+ sin caja)');
-    h += '<div class="acts"' + kk() + '><a class="btn wa" target="_blank" rel="noopener" href="' + waUrl('Hola, quiero pedir el ' + item.name + label) + '">' + waIcon + 'Pedir por WhatsApp</a>' +
-         '<a class="btn alt" target="_blank" rel="noopener" href="' + waUrl('Hola, ¿me podéis mandar un vídeo del ' + item.name + label + '?') + '">Pedir vídeo en directo</a></div>';
+    h += '<div class="acts"' + kk() + '><button type="button" class="btn btn-y buyn" data-buy>Comprar ya</button><button type="button" class="btn addc" data-add>' + '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>' + 'Añadir a la cesta</button><a class="btn wa" target="_blank" rel="noopener" href="' + waUrl('Hola, quiero pedir el ' + item.name + label) + '">' + waIcon + 'Pedir por WhatsApp</a>' +
+         '<a class="btn alt" target="_blank" rel="noopener" href="' + waUrl('Hola, ¿me podéis mandar un vídeo del ' + item.name + label + '?') + '">Pedir vídeo en directo</a><button type="button" class="clink shr" data-share>Copiar enlace de este reloj</button></div>';
     h += '<p class="note"' + kk() + '>Envío 24–48h a toda España · Contrareembolso, PayPal o transferencia · Showroom en Madrid</p>';
     var rel = galleries.filter(function(g){ return g !== item && g.group === item.group && g.pics.length; }).slice(0, 6);
     if (!rel.length) rel = galleries.filter(function(g){ return g !== item && g.brand === item.brand && g.pics.length; }).slice(0, 6);
-    if (rel.length) h += '<div class="rel"' + kk() + '><h4>También te puede gustar</h4><div>' + rel.map(function(r){ return '<button type="button" data-rel="' + galleries.indexOf(r) + '"><img src="img/thumb/' + r.photo + '.webp?v=20261211se" alt="" loading="lazy">' + esc(r.model) + '</button>'; }).join('') + '</div></div>';
+    if (rel.length) h += '<div class="rel"' + kk() + '><h4>También te puede gustar</h4><div>' + rel.map(function(r){ return '<button type="button" data-rel="' + galleries.indexOf(r) + '"><img src="img/thumb/' + r.photo + '.webp?v=20261211cv" alt="" loading="lazy">' + esc(r.model) + '</button>'; }).join('') + '</div></div>';
     return h;
   }
   function renderInfo(animate){ info.innerHTML = infoHTML(); if (!animate) info.querySelectorAll(':scope>*').forEach(function(x){ x.style.animation = 'none'; x.style.opacity = 1; x.style.transform = 'none'; }); }
@@ -1046,7 +1086,7 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
   }
 
   out.addEventListener('click', function(e){
-    if (e.target.closest('a')) return;
+    if (e.target.closest('a,[data-cbuy],[data-cadd]')) return;
     var c = e.target.closest('.card'); if (!c) return;
     openItem(+c.querySelector('.pic').dataset.g, c);
   });
@@ -1055,6 +1095,7 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
     if (t.closest('[data-close]')) return closeItem();
     var pg = t.closest('[data-pg]'); if (pg) { if (pg.dataset.pg !== pgrade) { pgrade = pg.dataset.pg; popt = 'aaa'; info.querySelector('.gsw').dataset.g = pgrade; if (item.scPics) loadPics(); setTimeout(function(){ renderInfo(false); }, 260); } return; }
     var op = t.closest('[data-opt]'); if (op) { popt = op.dataset.opt; renderInfo(false); return; }
+    var shb = t.closest('[data-share]'); if (shb) { var u = location.origin + location.pathname + '#reloj/' + item.photo; if (navigator.share) navigator.share({ title: item.name + ' · Royal Reloj', url: u }).catch(function(){}); else { try { navigator.clipboard.writeText(u); shb.textContent = '✓ Enlace copiado'; } catch (er) {} } return; }
     var rl = t.closest('[data-rel]'); if (rl) { var n = +rl.dataset.rel; var sh = pd.querySelector('.sheet'); sh.style.transition = 'opacity .25s ease'; sh.style.opacity = 0; setTimeout(function(){ openItem(n, null); sh.scrollTop = 0; info.scrollTop = 0; sh.style.opacity = ''; setTimeout(function(){ sh.style.transition = ''; }, 300); }, 250); return; }
     var th = t.closest('#pdThumbs button'); if (th) { var k = [].indexOf.call(thumbsEl.children, th); if (k !== pi) setPhoto(k, k > pi ? 1 : -1); return; }
   });
@@ -1071,6 +1112,88 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
   var sx = 0, sy = 0, sw = false;
   stage.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; sw = true; }, { passive: true });
   stage.addEventListener('touchend', function(e){ if (!sw) return; sw = false; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) setPhoto(pi + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); else if (dy > 90 && Math.abs(dy) > Math.abs(dx) && innerWidth <= 820) closeItem(); }, { passive: true });
+
+  // ===== product links (#reloj/slug) =====
+  var pushed = false;
+  function slugUrl(it){ return '#reloj/' + it.photo; }
+  var _open = openItem, _close = closeItem;
+  openItem = function(idx, fromEl){
+    _open(idx, fromEl);
+    var h = slugUrl(galleries[idx]);
+    try { if (location.hash !== h) { if (pushed) history.replaceState({ pd: 1 }, '', h); else { history.pushState({ pd: 1 }, '', h); pushed = true; } } } catch (e) {}
+  };
+  closeItem = function(fromPop){
+    _close();
+    if (!fromPop && pushed) { pushed = false; try { history.back(); } catch (e) {} }
+    else if (!fromPop && /^#reloj\//.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    pushed = false;
+  };
+  window.addEventListener('popstate', function(){ if (pd.classList.contains('open') && !/^#reloj\//.test(location.hash)) closeItem(true); });
+  function openFromHash(){
+    var m = /^#reloj\/(.+)$/.exec(location.hash); if (!m) return;
+    var k = -1; galleries.forEach(function(g, i){ if (k < 0 && g.photo === decodeURIComponent(m[1])) k = i; });
+    if (k >= 0) { _open(k, null); pushed = false; }
+  }
+  setTimeout(openFromHash, 300);
+
+  // ===== basket (checkout lives in checkout.html) =====
+  var C = window.RRC, eur = C.eur;
+  var bag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
+  var hdrBtn = document.createElement('button');
+  hdrBtn.type = 'button'; hdrBtn.className = 'cartbtn'; hdrBtn.setAttribute('aria-label', 'Cesta'); hdrBtn.innerHTML = bag + '<b id="cartN">0</b>';
+  var hw = document.querySelector('header .wrap > .btn'); if (hw) hw.parentNode.insertBefore(hdrBtn, hw);
+  var cw = document.createElement('div');
+  cw.className = 'cartw'; cw.id = 'cartw'; cw.hidden = true; cw.setAttribute('role', 'dialog'); cw.setAttribute('aria-modal', 'true'); cw.setAttribute('aria-label', 'Tu cesta');
+  cw.innerHTML = '<div class="cbg" data-cclose></div><aside class="cpanel"><div class="chead"><h3>Tu cesta</h3><button type="button" class="cx" data-cclose aria-label="Cerrar">✕</button></div><div class="cbody" id="cBody"></div><div class="cfoot" id="cFoot"></div></aside>';
+  document.body.appendChild(cw);
+  var toast = document.createElement('div'); toast.className = 'ctoast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
+  var tmo;
+  function showToast(name){ toast.innerHTML = '<span>✓ <b>' + esc(name) + '</b> añadido a la cesta</span><button type="button">Ver cesta</button>'; toast.classList.add('show'); clearTimeout(tmo); tmo = setTimeout(function(){ toast.classList.remove('show'); }, 3200); }
+  toast.addEventListener('click', function(e){ if (e.target.closest('button')) { toast.classList.remove('show'); openCart(); } });
+  function drawBadge(){ var n = C.count(); document.getElementById('cartN').textContent = n; hdrBtn.classList.toggle('has', n > 0); }
+  function openCart(){ drawCart(); cw.hidden = false; requestAnimationFrame(function(){ cw.classList.add('show'); }); document.body.classList.add('lock'); }
+  function closeCart(){ cw.classList.remove('show'); setTimeout(function(){ cw.hidden = true; }, 350); if (!pd.classList.contains('open')) document.body.classList.remove('lock'); }
+  function goCheckout(){ location.href = 'checkout.html'; }
+  function drawCart(){
+    var cart = C.load(), body = document.getElementById('cBody'), foot = document.getElementById('cFoot'), t = C.totals(cart, 'none');
+    if (!cart.length) { body.innerHTML = '<div class="cempty">' + bag + '<p>Tu cesta está vacía.</p><a class="btn btn-y" href="#catalogue" data-cclose>Ver relojes</a></div>'; foot.innerHTML = ''; return; }
+    var h = '';
+    if (t.offerOn) h += '<div class="coffer' + (t.gift ? ' ok' : '') + '">' + (t.gift ? '🎁 ¡Tienes un reloj AAA+ gratis! Ya está descontado.' : '🎄 Navidad: añade ' + t.need + ' reloj' + (t.need > 1 ? 'es' : '') + ' AAA+ más y el 5º es gratis.') + '</div>';
+    h += cart.map(function(l, i){ return '<div class="cline"><img src="' + l.img + '?v=20261211cv" alt=""><div class="ci"><b>' + esc(l.name) + '</b><small>' + esc(l.v) + '</small><span class="cp">' + (l.price == null ? 'Consultar' : eur(l.price)) + '</span></div><div class="cq"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Quitar uno">−</button><span>' + l.q + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Añadir uno">+</button></div></div>'; }).join('');
+    body.innerHTML = h;
+    foot.innerHTML = '<div class="srow"><span>Subtotal</span><b>' + eur(t.sub) + (t.ask ? ' + a consultar' : '') + '</b></div>' +
+      (t.gift ? '<div class="srow gift"><span>🎁 Regalo de Navidad (5º reloj)</span><b>−' + eur(t.gift) + '</b></div>' : '') +
+      '<div class="srow tot"><span>Total</span><b>' + eur(t.sub - t.gift) + (t.ask ? ' + a consultar' : '') + '</b></div>' +
+      '<button type="button" class="btn btn-y cgo" data-checkout>Finalizar pedido</button><button type="button" class="clink" data-cclose>Seguir comprando</button>';
+  }
+  cw.addEventListener('click', function(e){
+    var t = e.target;
+    if (t.closest('[data-cclose]')) { if (!t.closest('a[href^="#"]')) e.preventDefault(); closeCart(); return; }
+    var q = t.closest('[data-q]'); if (q) { var cart = C.load(), l = cart[+q.dataset.q]; l.q += +q.dataset.d; if (l.q < 1) cart.splice(+q.dataset.q, 1); C.save(cart); drawBadge(); drawCart(); return; }
+    if (t.closest('[data-checkout]')) goCheckout();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !cw.hidden) closeCart(); });
+  hdrBtn.addEventListener('click', openCart);
+  window.addEventListener('pageshow', drawBadge);
+
+  // product sheet: comprar ya / añadir a la cesta
+  pd.addEventListener('click', function(e){
+    var buy = e.target.closest('[data-buy]'), a = e.target.closest('[data-add]'); if (!buy && !a) return;
+    C.add(C.line(item, pgrade, popt)); drawBadge();
+    if (buy) { goCheckout(); return; }
+    a.classList.add('added'); a.innerHTML = '✓ Añadido a la cesta';
+    setTimeout(function(){ closeItem(); setTimeout(openCart, 380); }, 450);
+  });
+  // catalogue cards: comprar / añadir
+  out.addEventListener('click', function(e){
+    var buy = e.target.closest('[data-cbuy]'), a = e.target.closest('[data-cadd]'); if (!buy && !a) return;
+    var g = galleries[+(buy || a).dataset.i];
+    var l = C.line(g, curMode === 'sc' ? 'sc' : 'aaa', curMode === 'sc' ? 'sc' : 'aaa');
+    C.add(l); drawBadge();
+    if (buy) { goCheckout(); return; }
+    a.classList.add('ok'); setTimeout(function(){ a.classList.remove('ok'); }, 1200); showToast(g.name);
+  });
+  drawBadge();
 })();
 </script>
 <script src="wheel.js"></script>
@@ -1247,30 +1370,21 @@ nav.top a.nx{color:var(--y)!important;font-weight:600}
   // arrows for horizontal rows
   document.querySelectorAll('[data-scroll]').forEach(function(b){ b.addEventListener('click', function(){ var el = document.querySelector(b.dataset.scroll); el.scrollBy({ left: b.dataset.dir * el.clientWidth * .8, behavior: 'smooth' }); }); });
 
-  // shop by model
-  var slug = window.__slug || function(t){ return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
-  var PH = window.PHOTOS || {}, mRow = document.getElementById('mRow'), mChips = document.getElementById('mChips');
+  // shop by brand
+  var mRow = document.getElementById('mRow');
   if (mRow && window.CATALOGUE) {
-    var items = [];
-    window.CATALOGUE.forEach(function(br){ br.groups.forEach(function(g){
-      if (g.moissanite) return;
-      var withPic = g.models.filter(function(x){ return x.photo && PH[x.photo]; });
-      if (!withPic.length) return;
-      var best = withPic.filter(function(x){ return x.top; })[0] || withPic[0];
-      var prices = g.models.map(function(x){ return (x.aaa != null ? x.aaa : (g.prices || {}).aaa); }).filter(function(x){ return typeof x === 'number'; });
-      items.push({ brand: br.brand, title: g.title, photo: best.photo, n: g.models.length, from: prices.length ? Math.min.apply(null, prices) : null });
-    }); });
-    var brands = ['Todos'].concat(items.map(function(i){ return i.brand; }).filter(function(b, k, a){ return a.indexOf(b) === k; }));
-    mChips.innerHTML = brands.map(function(b, k){ return '<button type="button" aria-pressed="' + (k ? 'false' : 'true') + '">' + esc(b) + '</button>'; }).join('');
-    function drawM(f){
-      mRow.innerHTML = items.filter(function(i){ return f === 'Todos' || i.brand === f; }).map(function(i){
-        return '<button class="mcard" type="button" data-g="' + slug(i.title) + '"><div class="im"><img src="img/thumb/' + i.photo + '.webp?v=20261211se" alt="" loading="lazy"><span class="n">' + i.n + (i.n === 1 ? ' modelo' : ' modelos') + '</span><span class="go" aria-hidden="true">→</span></div><h3>' + esc(i.title) + '</h3><small>' + esc(i.brand) + (i.from ? ' · desde <b>' + i.from + ' €</b>' : '') + '</small></button>';
-      }).join('');
-      mRow.scrollLeft = 0;
-    }
-    drawM('Todos');
-    mChips.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; mChips.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); drawM(b.textContent); });
-    mRow.addEventListener('click', function(e){ var b = e.target.closest('.mcard'); if (!b) return; var el = document.getElementById('grp-' + b.dataset.g); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    var PHb = window.PHOTOS || {};
+    mRow.innerHTML = window.CATALOGUE.map(function(br){
+      var all = [], prices = [];
+      br.groups.forEach(function(g){ g.models.forEach(function(m){ all.push(m); var v = m.aaa != null ? m.aaa : (g.prices || {}).aaa; if (g.moissanite) v = m.sc != null ? m.sc : (g.prices || {}).sc; if (typeof v === 'number') prices.push(v); }); });
+      var withPic = all.filter(function(m){ return m.photo && PHb[m.photo]; }); if (!withPic.length) return '';
+      var best = withPic.filter(function(m){ return m.top; })[0] || withPic[0];
+      var LOGO = { 'Rolex': 'rolex', 'Patek Philippe': 'patek-philippe', 'Audemars Piguet': 'audemars-piguet', 'Cartier': 'cartier', 'Omega': 'omega', 'TAG Heuer': 'tag-heuer' }[br.brand];
+      var LI = ['rolex', 'patek-philippe', 'audemars-piguet', 'cartier', 'omega', 'tag-heuer'].indexOf(LOGO);
+      var mark = LI >= 0 ? '<span class="logo" role="img" aria-label="' + esc(br.brand) + '" style="background-position:0 ' + (LI * 20) + '%"></span>' : '<span class="wm">' + esc(br.brand) + '</span>';
+      return '<button class="mcard bcard" type="button" data-b="' + esc(br.id) + '"><div class="im">' + mark + '<span class="n">' + all.length + (all.length === 1 ? ' modelo' : ' modelos') + '</span><span class="go" aria-hidden="true">→</span></div><h3>' + esc(br.brand) + '</h3><small>' + (prices.length ? 'desde <b>' + Math.min.apply(null, prices) + ' €</b>' : 'Ver relojes') + '</small></button>';
+    }).join('');
+    mRow.addEventListener('click', function(e){ var b = e.target.closest('.mcard'); if (!b) return; var el = document.getElementById(b.dataset.b); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
 
   // whatsapp wall
