@@ -661,6 +661,7 @@ header .wrap > .btn{margin-left:8px}
   .pd .sheet{box-shadow:0 400px 0 400px var(--cream);padding-bottom:env(safe-area-inset-bottom)}
   @supports (height:100lvh){.pd .sheet{bottom:calc(100lvh - 100dvh)}}
 }
+.pd .gmtinfo{margin:-4px 0 0;font-size:14.5px;line-height:1.5;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1094,6 +1095,7 @@ header .wrap > .btn{margin-left:8px}
       : sc ? ['Movimiento clon', 'Peso y acabados como el original', 'Cristal de zafiro', 'Caja incluida']
       : ['Movimiento automático japonés', 'Cristal de zafiro', 'Acero inoxidable', popt === 'box' ? 'Caja y documentos incluidos' : popt === 'two' ? 'Oferta 2 relojes AAA+' : 'Caja opcional'];
     h += '<ul class="feat"' + kk() + '>' + feats.map(function(f){ return '<li>' + tick + esc(f) + '</li>'; }).join('') + '</ul>';
+    if (!sc && !item.moissanite && /GMT/i.test(item.group)) h += '<p class="gmtinfo"' + kk() + '>En AAA+ la aguja GMT (24 h) no funciona; solo funciona en Superclone.</p>';
     var label = item.moissanite ? (popt === 'box' ? ' (con caja y GRA)' : ' (Superclone)') : sc ? ' Superclone' : (popt === 'box' ? ' (AAA+ con caja y docs)' : popt === 'two' ? ' (oferta 2 unidades AAA+)' : ' (AAA+ sin caja)');
     h += '<div class="acts"' + kk() + '><button type="button" class="btn btn-y buyn" data-buy>Comprar ya</button><button type="button" class="btn addc" data-add>' + '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>' + 'Añadir a la cesta</button><a class="btn wa" target="_blank" rel="noopener" href="' + waUrl('Hola, quiero pedir el ' + item.name + label) + '">' + waIcon + 'Pedir por WhatsApp</a>' +
          '<a class="btn alt" target="_blank" rel="noopener" href="' + waUrl('Hola, ¿me podéis mandar un vídeo del ' + item.name + label + '?') + '">Pedir vídeo en directo</a><button type="button" class="clink shr" data-share>Copiar enlace de este reloj</button></div>';
